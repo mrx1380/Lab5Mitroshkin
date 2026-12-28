@@ -29,8 +29,16 @@ curl -H 'Content-Type: application/json' -d @user.json http://127.0.0.1:18095/ap
 
 ## GitHub Actions
 
-При отправке изменений в любую ветку запускаются тесты. После успешной
-проверки main второй процесс собирает образ. Если в настройках Actions
-не задана переменная DOCKERHUB_USERNAME, образ собирается на сервере GitHub
-без публикации. Для отправки в Docker Hub нужны DOCKERHUB_USERNAME и секрет
-DOCKERHUB_TOKEN с правом записи в репозиторий my-app.
+При отправке изменений в любую ветку запускаются пять тестов API.
+После успешной проверки main собирается образ из проверенного коммита.
+Для публикации в Docker Hub используются переменная DOCKERHUB_USERNAME
+и секрет DOCKERHUB_TOKEN с правом записи в репозиторий my-app.
+
+## Запуск образа из Docker Hub
+
+```bash
+docker pull liki1380/my-app:latest
+docker run --rm -p 127.0.0.1:18098:8080 liki1380/my-app:latest
+```
+
+Документация API доступна по адресу http://127.0.0.1:18098/docs.
